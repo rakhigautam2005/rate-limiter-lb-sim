@@ -6,9 +6,9 @@ from rate_limiter.token_bucket import allow_request as token_bucket_allow
 app = FastAPI()
 
 BACKEND_MAP = {
-    "server1": "http://localhost:9001",
-    "server2": "http://localhost:9002",
-    "server3": "http://localhost:9003",
+    "server1": "http://backend1:8000",
+    "server2": "http://backend2:8000",
+    "server3": "http://backend3:8000",
 }
 
 ring = ConsistentHashRing(nodes=list(BACKEND_MAP.keys()))

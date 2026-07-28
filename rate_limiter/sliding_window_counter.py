@@ -1,7 +1,7 @@
 ﻿import time
 import redis
 
-r = redis.Redis(host="localhost", port=6379, decode_responses=True)
+r = redis.Redis(host="redis", port=6379, decode_responses=True)
 
 LIMIT = 5
 WINDOW = 10

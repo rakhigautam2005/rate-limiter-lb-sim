@@ -1,0 +1,5 @@
+﻿venv/
+.git/
+__pycache__/
+*.pyc
+comparison_results.png
