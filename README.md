@@ -40,3 +40,21 @@ curl -X POST "http://localhost:8001/lb/remove-node?node_name=server2"
 
 Add it back:
 curl -X POST "http://localhost:8001/lb/add-node?node_name=server2"
+
+## Note
+
+load_test.py was used for benchmarking the rate limiters before containerization (against localhost ports 9001-9003). The core algorithm logic is unchanged; only the Redis and backend hostnames changed for Docker networking.
+
+```
+Client
+  |
+  v
+Load Balancer (consistent hashing + per-backend rate limiting)
+  |
+  +--> Backend Server 1
+  +--> Backend Server 2
+  +--> Backend Server 3
+  |
+  v
+Redis (shared state: rate limit counters + hash ring)
+```
