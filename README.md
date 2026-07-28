@@ -25,3 +25,18 @@ Python, FastAPI, Redis, asyncio, httpx, Docker
 Client -> Load Balancer (consistent hashing + rate limiting) -> Backend Servers (3x)
 
 Each backend request is rate-limited independently using a token bucket keyed by backend + client ID.
+
+## How to run it
+
+docker compose up --build
+
+This starts Redis, three backend servers, and the load balancer. The load balancer is exposed at http://localhost:8001.
+
+Test it:
+curl "http://localhost:8001/lb?client_id=alice"
+
+Remove a node live:
+curl -X POST "http://localhost:8001/lb/remove-node?node_name=server2"
+
+Add it back:
+curl -X POST "http://localhost:8001/lb/add-node?node_name=server2"
